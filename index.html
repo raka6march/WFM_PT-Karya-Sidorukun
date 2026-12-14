@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122f31">
+  <title>Dashboard WFM · Karya Sidorukun</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="brand">PT Karya Sidorukun Santosa <span> / </span> Wilmar</p>
+      <h1>Dashboard WFM</h1>
+      <p class="subtitle">Kehadiran dan pemenuhan tenaga kerja · September 2026 · Data simulasi</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <form id="filters" aria-label="Filter dashboard">
+      <label>Dari<input id="start" type="date" value="2026-09-01" min="2026-09-01" max="2026-09-30" required></label>
+      <label>Sampai<input id="end" type="date" value="2026-09-30" min="2026-09-01" max="2026-09-30" required></label>
+      <label>Shift<select id="shift"><option value="">Semua shift</option></select></label>
+      <label>Unit<select id="unit"><option value="">Semua unit</option></select></label>
+      <label>Lokasi<select id="location"><option value="">Semua lokasi</option></select></label>
+      <button type="reset">Reset filter</button>
+      <p id="filter-error" role="alert" hidden></p>
+    </form>
+    <section class="kpis" aria-label="Indikator utama" aria-live="polite">
+      <article><h2>Kehadiran</h2><strong id="attendance"></strong><p id="attendance-detail"></p></article>
+      <article><h2>Absen</h2><strong id="absence"></strong><p id="absence-detail"></p></article>
+      <article><h2>Jam lembur</h2><strong id="overtime"></strong><p>Termasuk dalam jam kerja tercatat</p></article>
+      <article><h2>Selisih jam kerja</h2><strong id="gap"></strong><p id="gap-detail"></p></article>
+    </section>
+    <div class="panels">
+      <section class="panel trend">
+        <h2>Tren kehadiran harian</h2>
+        <p>Persentase hadir dari giliran kerja aktif per tanggal.</p>
+        <canvas id="trend" role="img" aria-label="Grafik kehadiran harian. Nilai tiap tanggal tersedia pada tabel ringkasan harian."></canvas>
+        <p id="trend-note" class="note"></p>
+      </section>
+      <section class="panel">
+        <h2>Alasan ketidakhadiran</h2>
+        <div id="reasons"></div>
+      </section>
+      <section class="panel">
+        <h2>Kehadiran per shift</h2>
+        <div id="shifts"></div>
+      </section>
+      <section class="panel">
+        <h2>Uji kebutuhan minimum</h2>
+        <p>Lihat kekurangan orang untuk satu tanggal dan satu shift pada unit dan lokasi terpilih.</p>
+        <label for="minimum">Kebutuhan minimum orang</label>
+        <input id="minimum" type="number" min="0" step="1" placeholder="Contoh 260">
+        <p id="coverage" class="note" aria-live="polite"></p>
+      </section>
+    </div>
+    <section class="panel daily">
+      <h2>Ringkasan harian</h2>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Tanggal</th><th scope="col">Giliran aktif</th><th scope="col">Hadir</th><th scope="col">Absen</th><th scope="col">Kehadiran</th><th scope="col">Jam lembur</th></tr></thead>
+          <tbody id="daily"></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>Sumber data: Jadwal Absensi dan Master Karyawan · Tanggal mengikuti awal shift (WIB).</footer>
+  </main>
+</body>
+</html>
